@@ -1,0 +1,84 @@
+<header th:fragment="header(activePage)">
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="/caminhao">
+                <i class="fas fa-truck me-2"></i>FrotaLux
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+
+                    <!-- Caminhões -->
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle"
+                           th:classappend="${activePage == 'Caminhao'} ? 'active' : ''"
+                           role="button" data-bs-toggle="dropdown" style="cursor:pointer">
+                            <i class="fas fa-truck me-1"></i> Caminhões
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" th:href="@{/caminhao}">
+                                <i class="fas fa-list me-1"></i> Listagem</a></li>
+                            <li><a class="dropdown-item" th:href="@{/caminhao/formulario}">
+                                <i class="fas fa-plus me-1"></i> Novo Caminhão</a></li>
+                        </ul>
+                    </li>
+
+                    <!-- Marcas -->
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle"
+                           th:classappend="${activePage == 'marca'} ? 'active' : ''"
+                           role="button" data-bs-toggle="dropdown" style="cursor:pointer">
+                            <i class="fas fa-tag me-1"></i> Marcas
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" th:href="@{/marca}">
+                                <i class="fas fa-list me-1"></i> Listagem</a></li>
+                            <li><a class="dropdown-item" th:href="@{/marca/formulario}">
+                                <i class="fas fa-plus me-1"></i> Nova Marca</a></li>
+                        </ul>
+                    </li>
+
+                    <!-- Clientes -->
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle"
+                           th:classappend="${activePage == 'cliente'} ? 'active' : ''"
+                           role="button" data-bs-toggle="dropdown" style="cursor:pointer">
+                            <i class="fas fa-users me-1"></i> Clientes
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" th:href="@{/cliente}">
+                                <i class="fas fa-list me-1"></i> Listagem</a></li>
+                            <li><a class="dropdown-item" th:href="@{/cliente/formulario}">
+                                <i class="fas fa-user-plus me-1"></i> Novo Cliente</a></li>
+                        </ul>
+                    </li>
+
+                    <!-- Manutenção -->
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle"
+                           th:classappend="${activePage == 'manutencao'} ? 'active' : ''"
+                           role="button" data-bs-toggle="dropdown" style="cursor:pointer">
+                            <i class="fas fa-tools me-1"></i> Manutenção
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" th:href="@{/manutencao}">
+                                <i class="fas fa-list me-1"></i> Solicitações</a></li>
+                            <li><a class="dropdown-item" th:href="@{/manutencao/formulario}">
+                                <i class="fas fa-plus me-1"></i> Nova Solicitação</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" th:href="@{/manutencao?status=ABERTA}">
+                                <i class="fas fa-circle text-primary me-1"></i> Abertas</a></li>
+                            <li><a class="dropdown-item" th:href="@{/manutencao?status=EM_ANDAMENTO}">
+                                <i class="fas fa-circle text-warning me-1"></i> Em andamento</a></li>
+                            <li><a class="dropdown-item" th:href="@{/manutencao?status=CONCLUIDA}">
+                                <i class="fas fa-circle text-success me-1"></i> Concluídas</a></li>
+                        </ul>
+                    </li>
+
+                </ul>
+            </div>
+        </div>
+    </nav>
+</header>

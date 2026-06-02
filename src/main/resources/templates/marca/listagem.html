@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos/head :: head('Listagem Marcas')}"></head>
+<body class="d-flex flex-column min-vh-100">
+<header th:replace="~{fragmentos/header :: header(activePage='marca')}"></header>
+<div class="container mt-4" style="max-width:800px">
+
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2><i class="fas fa-tag me-2 text-success"></i>Marcas</h2>
+        <a th:href="@{/marca/formulario}" class="btn btn-success">
+            <i class="fas fa-plus me-1"></i>Nova Marca
+        </a>
+    </div>
+
+    <div th:if="${message}" class="alert alert-success alert-dismissible fade show">
+        <i class="fas fa-check-circle me-2"></i>[[${message}]]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+    <div th:if="${error}" class="alert alert-danger alert-dismissible fade show">
+        <i class="fas fa-exclamation-triangle me-2"></i>[[${error}]]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+
+    <div th:if="${lista != null and !lista.isEmpty()}">
+        <table class="table table-hover table-bordered align-middle">
+            <thead class="table-dark">
+                <tr><th>Nome</th><th>País</th><th>Ações</th></tr>
+            </thead>
+            <tbody>
+                <tr th:each="m : ${lista}">
+                    <td th:text="${m.nome}"></td>
+                    <td th:text="${m.pais}"></td>
+                    <td>
+                        <a th:href="@{/marca/formulario(id=${m.id})}"
+                           class="btn btn-sm btn-outline-primary me-1">
+                            <i class="fas fa-edit"></i>
+                        </a>
+                        <form th:action="@{/marca}" method="post" class="d-inline"
+                              onsubmit="return confirm('Excluir marca?')">
+                            <input type="hidden" name="_method" value="delete">
+                            <input type="hidden" name="id" th:value="${m.id}">
+                            <button type="submit" class="btn btn-sm btn-outline-danger">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    <div th:if="${lista == null or lista.isEmpty()}" class="text-center text-muted py-5">
+        <i class="fas fa-tag fa-3x mb-3"></i>
+        <p>Nenhuma marca cadastrada.</p>
+        <a th:href="@{/marca/formulario}" class="btn btn-success">Cadastrar primeira</a>
+    </div>
+</div>
+<div th:replace="~{fragmentos/footer :: footer}"></div>
+</body>
+</html>

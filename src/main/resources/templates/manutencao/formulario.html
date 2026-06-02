@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos/head :: head('Solicitação de Manutenção')}"></head>
+<body class="d-flex flex-column min-vh-100">
+<header th:replace="~{fragmentos/header :: header(activePage='manutencao')}"></header>
+<div class="container mt-4" style="max-width:750px">
+
+    <h2 th:text="${manutencao?.id != null} ? 'Editar Solicitação' : 'Nova Solicitação de Manutenção'">
+        <i class="fas fa-tools me-2"></i>
+    </h2>
+
+    <div th:if="${error}" class="alert alert-danger"><i class="fas fa-exclamation-triangle me-2"></i>[[${error}]]</div>
+
+    <form th:action="@{/manutencao/salvar}" th:object="${manutencao}" method="post" class="card p-4 shadow-sm">
+        <input type="hidden" th:field="*{id}" />
+
+        <div class="row">
+            <div class="col-md-6 mb-3">
+                <label class="form-label fw-bold">Caminhão <span class="text-danger">*</span></label>
+                <select th:field="*{caminhaoId}" class="form-select"
+                        th:classappend="${#fields.hasErrors('caminhaoId')} ? 'is-invalid'">
+                    <option value="">— Selecione —</option>
+                    <option th:each="c : ${caminhoes}"
+                            th:value="${c.id}"
+                            th:text="${c.placa + ' — ' + c.modelo}"></option>
+                </select>
+                <div th:errors="*{caminhaoId}" class="invalid-feedback"></div>
+            </div>
+            <div class="col-md-6 mb-3">
+                <label class="form-label fw-bold">Cliente <span class="text-danger">*</span></label>
+                <select th:field="*{clienteId}" class="form-select"
+                        th:classappend="${#fields.hasErrors('clienteId')} ? 'is-invalid'">
+                    <option value="">— Selecione —</option>
+                    <option th:each="c : ${clientes}"
+                            th:value="${c.id}"
+                            th:text="${c.nome + ' — ' + c.cpf}"></option>
+                </select>
+                <div th:errors="*{clienteId}" class="invalid-feedback"></div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-6 mb-3">
+                <label class="form-label fw-bold">Tipo de Manutenção <span class="text-danger">*</span></label>
+                <select th:field="*{tipo}" class="form-select"
+                        th:classappend="${#fields.hasErrors('tipo')} ? 'is-invalid'">
+                    <option value="">— Selecione —</option>
+                    <option th:each="t : ${tiposManutencao}"
+                            th:value="${t.name()}"
+                            th:text="${t.descricao}"></option>
+                </select>
+                <div th:errors="*{tipo}" class="invalid-feedback"></div>
+            </div>
+            <div class="col-md-6 mb-3">
+                <label class="form-label fw-bold">Status</label>
+                <select th:field="*{status}" class="form-select">
+                    <option th:each="s : ${statusOpcoes}"
+                            th:value="${s.name()}"
+                            th:text="${s.descricao}"></option>
+                </select>
+            </div>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label fw-bold">Data agendada</label>
+            <input class="form-control" type="date" th:field="*{dataAgendada}">
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label fw-bold">Descrição do problema <span class="text-danger">*</span></label>
+            <textarea class="form-control" th:field="*{descricao}" rows="3"
+                      th:classappend="${#fields.hasErrors('descricao')} ? 'is-invalid'"
+                      placeholder="Descreva o problema ou serviço necessário..."></textarea>
+            <div th:errors="*{descricao}" class="invalid-feedback"></div>
+        </div>
+
+        <div class="mb-4">
+            <label class="form-label fw-bold">Observações</label>
+            <textarea class="form-control" th:field="*{observacoes}" rows="2"
+                      placeholder="Informações adicionais (opcional)"></textarea>
+        </div>
+
+        <div class="d-flex gap-2">
+            <button type="submit" class="btn btn-warning text-dark">
+                <i class="fas fa-save me-1"></i>
+                <span th:text="${manutencao?.id != null} ? 'Atualizar' : 'Abrir Solicitação'"></span>
+            </button>
+            <a th:href="@{/manutencao}" class="btn btn-secondary">
+                <i class="fas fa-times me-1"></i>Cancelar
+            </a>
+        </div>
+    </form>
+</div>
+<div th:replace="~{fragmentos/footer :: footer}"></div>
+</body>
+</html>

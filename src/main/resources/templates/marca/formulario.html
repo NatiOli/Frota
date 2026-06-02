@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos/head :: head('Manter Marca')}"></head>
+<body class="d-flex flex-column min-vh-100">
+<header th:replace="~{fragmentos/header :: header(activePage='marca')}"></header>
+<div class="container mt-4" style="max-width:500px">
+
+    <h2 th:text="${marca != null} ? 'Editar Marca' : 'Nova Marca'"></h2>
+
+    <form th:action="@{/marca}" method="post" class="card p-4 shadow-sm">
+        <input type="hidden" name="_method" th:value="${marca != null} ? 'put' : 'post'">
+        <input type="hidden" name="id" th:value="${marca?.id}">
+
+        <div class="mb-3">
+            <label class="form-label fw-bold">Nome <span class="text-danger">*</span></label>
+            <input type="text" name="nome" class="form-control"
+                   th:value="${marca?.nome}" placeholder="Ex: Volvo" required>
+        </div>
+        <div class="mb-4">
+            <label class="form-label fw-bold">País</label>
+            <input type="text" name="pais" class="form-control"
+                   th:value="${marca?.pais}" placeholder="Ex: Suécia">
+        </div>
+        <div class="d-flex gap-2">
+            <button type="submit" class="btn btn-success">
+                <i class="fas fa-save me-1"></i>
+                <span th:text="${marca != null} ? 'Atualizar' : 'Cadastrar'"></span>
+            </button>
+            <a th:href="@{/marca}" class="btn btn-secondary">
+                <i class="fas fa-times me-1"></i>Cancelar
+            </a>
+        </div>
+    </form>
+</div>
+<div th:replace="~{fragmentos/footer :: footer}"></div>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos/head :: head('Listagem Caminhões')}"></head>
+<body class="d-flex flex-column min-vh-100">
+<header th:replace="~{fragmentos/header :: header(activePage='Caminhao')}"></header>
+<div class="container-fluid mt-4" style="max-width:960px;margin:0 auto">
+
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2><i class="fas fa-truck me-2 text-primary"></i>Caminhões</h2>
+        <a th:href="@{/caminhao/formulario}" class="btn btn-primary">
+            <i class="fas fa-plus me-1"></i>Novo Caminhão
+        </a>
+    </div>
+
+    <div th:if="${message}" class="alert alert-success alert-dismissible fade show" role="alert">
+        <i class="fas fa-check-circle me-2"></i>[[${message}]]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+    <div th:if="${error}" class="alert alert-danger alert-dismissible fade show" role="alert">
+        <i class="fas fa-exclamation-triangle me-2"></i>[[${error}]]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+
+    <div th:if="${listaVeiculos != null and !listaVeiculos.isEmpty()}">
+        <table class="table table-hover table-bordered align-middle">
+            <thead class="table-dark">
+                <tr>
+                    <th>Modelo</th><th>Placa</th><th>Ano</th>
+                    <th>Carga Máx. (t)</th><th>Marca</th><th>Ações</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="c : ${listaVeiculos}">
+                    <td th:text="${c.modelo}"></td>
+                    <td><span class="badge bg-secondary" th:text="${c.placa}"></span></td>
+                    <td th:text="${c.ano}"></td>
+                    <td th:text="${c.cargaMaxima}"></td>
+                    <td th:text="${c.marca?.nome}"></td>
+                    <td>
+                        <a th:href="@{'/caminhao/formulario/' + ${c.id}}"
+                           class="btn btn-sm btn-outline-primary me-1" title="Editar">
+                            <i class="fas fa-edit"></i>
+                        </a>
+                        <a th:href="@{'/caminhao/delete/' + ${c.id}}"
+                           class="btn btn-sm btn-outline-danger"
+                           title="Excluir"
+                           onclick="return confirm('Confirma exclusão?')">
+                            <i class="fas fa-trash"></i>
+                        </a>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    <div th:if="${listaVeiculos == null or listaVeiculos.isEmpty()}"
+         class="text-center text-muted py-5">
+        <i class="fas fa-truck fa-3x mb-3"></i>
+        <p>Nenhum caminhão cadastrado ainda.</p>
+        <a th:href="@{/caminhao/formulario}" class="btn btn-primary">Cadastrar primeiro</a>
+    </div>
+</div>
+<div th:replace="~{fragmentos/footer :: footer}"></div>
+</body>
+</html>

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos/head :: head('Manutenções')}"></head>
+<body class="d-flex flex-column min-vh-100">
+<header th:replace="~{fragmentos/header :: header(activePage='manutencao')}"></header>
+<div class="container-fluid mt-4" style="max-width:1100px;margin:0 auto">
+
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2><i class="fas fa-tools me-2 text-warning"></i>Solicitações de Manutenção</h2>
+        <a th:href="@{/manutencao/formulario}" class="btn btn-warning text-dark">
+            <i class="fas fa-plus me-1"></i>Nova Solicitação
+        </a>
+    </div>
+
+    <div th:if="${message}" class="alert alert-success alert-dismissible fade show">
+        <i class="fas fa-check-circle me-2"></i>[[${message}]]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+    <div th:if="${error}" class="alert alert-danger alert-dismissible fade show">
+        <i class="fas fa-exclamation-triangle me-2"></i>[[${error}]]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+
+    <!-- Filtro por status -->
+    <div class="card mb-3 p-3">
+        <form th:action="@{/manutencao}" method="get" class="d-flex gap-2 align-items-center">
+            <label class="fw-bold me-2">Filtrar por status:</label>
+            <select name="status" class="form-select form-select-sm" style="width:200px">
+                <option value="">— Todos —</option>
+                <option th:each="s : ${statusOpcoes}"
+                        th:value="${s.name()}"
+                        th:text="${s.descricao}"
+                        th:selected="${filtroStatus == s.name()}"></option>
+            </select>
+            <button type="submit" class="btn btn-sm btn-outline-secondary">Filtrar</button>
+            <a th:href="@{/manutencao}" class="btn btn-sm btn-outline-secondary">Limpar</a>
+        </form>
+    </div>
+
+    <div th:if="${lista != null and !lista.isEmpty()}">
+        <table class="table table-hover table-bordered align-middle">
+            <thead class="table-dark">
+                <tr>
+                    <th>#</th><th>Caminhão</th><th>Cliente</th>
+                    <th>Tipo</th><th>Status</th><th>Data</th>
+                    <th>Descrição</th><th>Ações</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="m : ${lista}">
+                    <td th:text="${m.id}"></td>
+                    <td>
+                        <span class="badge bg-dark" th:text="${m.caminhao.placa}"></span>
+                        <small class="d-block text-muted" th:text="${m.caminhao.modelo}"></small>
+                    </td>
+                    <td th:text="${m.cliente.nome}"></td>
+                    <td>
+                        <span class="badge bg-secondary" th:text="${m.tipo.descricao}"></span>
+                    </td>
+                    <td>
+                        <span th:class="${'badge ' +
+                            (m.status.name() == 'ABERTA' ? 'bg-primary' :
+                             m.status.name() == 'EM_ANDAMENTO' ? 'bg-warning text-dark' :
+                             m.status.name() == 'CONCLUIDA' ? 'bg-success' : 'bg-danger')}"
+                              th:text="${m.status.descricao}"></span>
+                    </td>
+                    <td th:text="${m.dataAgendada != null ? #temporals.format(m.dataAgendada, 'dd/MM/yyyy') : '-'}"></td>
+                    <td>
+                        <small th:text="${#strings.abbreviate(m.descricao, 40)}"></small>
+                    </td>
+                    <td>
+                        <!-- Alterar status rapidamente -->
+                        <div class="dropdown d-inline me-1">
+                            <button class="btn btn-sm btn-outline-warning dropdown-toggle" type="button"
+                                    data-bs-toggle="dropdown" title="Alterar status">
+                                <i class="fas fa-sync-alt"></i>
+                            </button>
+                            <ul class="dropdown-menu">
+                                <li th:each="s : ${statusOpcoes}">
+                                    <a class="dropdown-item"
+                                       th:href="@{'/manutencao/status/' + ${m.id} + '?status=' + ${s.name()}}"
+                                       th:text="${s.descricao}"></a>
+                                </li>
+                            </ul>
+                        </div>
+                        <a th:href="@{'/manutencao/formulario/' + ${m.id}}"
+                           class="btn btn-sm btn-outline-primary me-1" title="Editar">
+                            <i class="fas fa-edit"></i>
+                        </a>
+                        <a th:href="@{'/manutencao/delete/' + ${m.id}}"
+                           class="btn btn-sm btn-outline-danger"
+                           onclick="return confirm('Excluir esta solicitação?')" title="Excluir">
+                            <i class="fas fa-trash"></i>
+                        </a>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    <div th:if="${lista == null or lista.isEmpty()}" class="text-center text-muted py-5">
+        <i class="fas fa-tools fa-3x mb-3"></i>
+        <p>Nenhuma solicitação encontrada.</p>
+        <a th:href="@{/manutencao/formulario}" class="btn btn-warning text-dark">Criar primeira</a>
+    </div>
+</div>
+<div th:replace="~{fragmentos/footer :: footer}"></div>
+</body>
+</html>
